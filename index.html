@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Trainlens — large-model training systems lab: AdamW, warmup+cosine, grad accumulation, clipping, loss scaling, LoRA and checkpoints in the browser."
+    />
+    <meta name="theme-color" content="#05070f" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Trainlens · Training Systems Lab</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="./favicon.svg" alt="" class="logo" width="34" height="34" />
+        <div>
+          <div class="brand-name">TRAINLENS</div>
+          <div class="brand-sub" data-i18n="tagline">Training Systems Lab</div>
+        </div>
+      </div>
+      <div class="status-pill" id="status">ready</div>
+      <div class="top-actions">
+        <a class="btn ghost" href="https://github.com/ziyiyang2000/trainlens" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+        <button id="lang" class="btn ghost">中文</button>
+      </div>
+    </header>
+    <main>
+      <div class="grid two">
+        <section class="card">
+          <div class="card-head"><h2 data-i18n="controls">Training controls</h2></div>
+          <p class="hint" data-i18n="hint">
+            Teaching-scale toy LM with LoRA adapters. Focus is the training loop (AdamW, schedules,
+            accumulation, clipping, loss scaling, checkpoints), not chat quality.
+          </p>
+          <label class="field slider"
+            ><span>steps</span
+            ><input id="steps" type="range" min="50" max="800" step="50" value="300" /><output id="steps-val"
+              >300</output
+            ></label
+          >
+          <label class="field slider"
+            ><span>base lr</span
+            ><input id="lr" type="range" min="0.01" max="0.2" step="0.01" value="0.08" /><output id="lr-val"
+              >0.08</output
+            ></label
+          >
+          <label class="field slider"
+            ><span>warmup</span
+            ><input id="warmup" type="range" min="0" max="100" step="5" value="30" /><output id="warmup-val"
+              >30</output
+            ></label
+          >
+          <label class="field slider"
+            ><span>accum</span><input id="accum" type="range" min="1" max="8" step="1" value="4" /><output
+              id="accum-val"
+              >4</output
+            ></label
+          >
+          <label class="field slider"
+            ><span>clip</span><input id="clip" type="range" min="0.1" max="5" step="0.1" value="1" /><output
+              id="clip-val"
+              >1.0</output
+            ></label
+          >
+          <label class="field slider"
+            ><span>lora rank</span><input id="rank" type="range" min="1" max="8" step="1" value="4" /><output
+              id="rank-val"
+              >4</output
+            ></label
+          >
+          <div class="row">
+            <button id="train" class="btn primary" data-i18n="train">Train</button>
+            <button id="ckpt-save" class="btn" data-i18n="save">Save ckpt</button>
+            <button id="ckpt-load" class="btn" data-i18n="load">Load ckpt</button>
+            <button id="reset" class="btn" data-i18n="reset">Reset</button>
+          </div>
+          <p class="hint" id="info"></p>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2 data-i18n="curves">Loss & LR</h2></div>
+          <canvas id="curves" width="520" height="240"></canvas>
+          <h3 data-i18n="moments">AdamW |m| / |v| (trainable tensors)</h3>
+          <canvas id="moments" width="520" height="160"></canvas>
+          <h3 data-i18n="telemetry">Telemetry</h3>
+          <pre id="tele" class="code"></pre>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
