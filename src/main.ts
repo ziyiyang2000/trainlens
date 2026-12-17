@@ -142,6 +142,9 @@ async function train() {
   const clip = Number(clipEl.value);
   const t = trainableParams(model);
   const acc = new GradAccumulator(t.grads.map((g) => g.length));
+  // The schedule is indexed by optimizer steps, so its horizon is the number of
+  // optimizer steps this run will take, counted from the current step.
+  const horizon = step + Math.ceil(total / accumEvery);
   for (let i = 0; i < total; i++) {
     const pair = pairs[i % pairs.length]!;
     zeroGrads(model);
@@ -158,12 +161,7 @@ async function train() {
       const mean = acc.meanAndReset();
       const gn = clipGrads(mean, clip);
       step += 1;
-      const lr = lrSchedule(
-        step,
-        Math.ceil(total / accumEvery) + step,
-        baseLr,
-        Math.max(1, Math.floor(warmup / accumEvery)),
-      );
+      const lr = lrSchedule(step, horizon, baseLr, Math.max(1, Math.floor(warmup / accumEvery)));
       adamWUpdate(t.params, mean, adam, lr, 0.01, 0.9, 0.999, 1e-8, step);
       lossHist.push(loss);
       lrHist.push(lr);
